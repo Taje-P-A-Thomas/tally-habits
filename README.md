@@ -1,0 +1,71 @@
+# Tally · offline-first habit tracker (concept app)
+
+A habit and fitness tracker that **works with no signal and syncs when you are back online**, with streaks, progress charts and a **home-screen widget**. One React Native codebase for **Android, iPhone and web**.
+Concept project by **Taje Thomas**. Sample habits and history are made up; the "cloud" is a mock server, so no account is needed.
+
+| Today | Offline | Back online | Progress | Habit | New habit |
+|---|---|---|---|---|---|
+| ![Today](docs/screenshots/01-today.png) | ![Offline](docs/screenshots/04-offline.png) | ![Synced](docs/screenshots/05-synced.png) | ![Progress](docs/screenshots/07-progress.png) | ![Habit](docs/screenshots/08-habit.png) | ![New habit](docs/screenshots/09-new.png) |
+
+## Features
+- **Two kinds of habit**: yes/no (read 20 minutes) and count-up with a goal (8 glasses of water), each on chosen weekdays
+- **Streaks**: current and best per habit, flame badges on the Today list, best active streak on the hero ring
+- **Progress**: this week vs last week, perfect days, 7-day bars, a 14-week heatmap of every habit, and a 30-day ranking
+- **Habit detail**: four stat cards, an editable "this week" strip (fix a missed log, even offline) and a 12-week heatmap
+- **Offline-first sync** with a live status pill: Synced, Syncing, N to sync, Offline (saved on phone), or an error
+- **Demo controls** on the Sync tab: an airplane-mode switch and a "log from another device" button, so anyone can watch sync happen
+- **Home-screen widget** for iOS (SwiftUI) and Android (Jetpack Compose) showing today's progress, best streak and the next habit
+- Haptics on every log, a success buzz when a habit is completed, dark theme, safe areas, deep-link-safe navigation
+
+## How offline-first sync works
+```
+tap ──► local store (AsyncStorage) ──► UI updates instantly
+            │
+            └──► outbox [op, op, op]          (one op per changed habit or day)
+                       │  when online: on reconnect, on app foreground,
+                       │  800 ms after a change, and every 30 s
+                       ▼
+                 push(outbox) ──► cloud (last-write-wins by updatedAt)
+                       │
+                 pull(since cursor) ◄── changes from other devices
+                       ▼
+                 merge into local store, advance cursor, clear outbox
+```
+- Each change is an **operation** in an outbox, not a full copy, so a week offline uploads in one small batch
+- The server keeps a **version counter**; the app pulls only what changed since its last cursor
+- **Conflicts**: the same habit-day edited on two devices resolves to the newest edit (last write wins), and deletes are tombstones so they sync too
+- Connectivity comes from `expo-network` (connected and internet reachable) combined with the demo switch
+
+## Tech
+| Layer | Choice |
+|---|---|
+| App | React Native 0.88, Expo SDK 58, TypeScript (strict) |
+| Navigation | Expo Router (tabs, detail stack, modal editor) |
+| Local data | AsyncStorage store with an operation outbox and sync cursor |
+| Sync | Custom push/pull engine against a mock versioned server (swap in Supabase, Firebase or your own API) |
+| Widgets | `expo-widgets` with `@expo/ui`: SwiftUI on iOS, Jetpack Compose on Android |
+| Charts | react-native-svg progress ring, hand-built bars and heatmaps |
+| Native APIs | expo-network, expo-haptics, expo-splash-screen |
+| Builds | GitHub Actions APK workflow, EAS profiles, static web export |
+
+## Project layout
+```
+src/
+  app/            Expo Router screens: (tabs)/index, progress, settings · habit/[id] · edit
+  components/     HabitRow, Ring, Heatmap, SyncPill
+  lib/            store.tsx (state + sync engine), cloud.ts (mock server), seed.ts, dates.ts, widget.ts
+  widgets/        TodayWidget.ios.tsx (SwiftUI) · TodayWidget.android.tsx (Compose)
+```
+
+## Run it
+```bash
+npm install
+npx expo start          # Expo Go on Android or iPhone
+npx expo start --web
+```
+Widgets need an installed build (the APK below or an EAS build); they do not run in Expo Go or on the web.
+
+## Installable builds
+- **Android APK**: `.github/workflows/android-apk.yml` builds one on every push to `main` (see the `latest-apk` release).
+- EAS: `npx eas-cli@latest build -p android --profile preview`, or `-p ios` with an Apple Developer account.
+- Web preview: `npx expo export -p web` (a `vercel.json` is included).

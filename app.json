@@ -1,17 +1,22 @@
 {
   "expo": {
-    "name": "tally",
-    "slug": "tally",
+    "name": "Tally",
+    "slug": "tally-habits",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
-    "userInterfaceStyle": "light",
+    "scheme": "tally",
+    "userInterfaceStyle": "dark",
+    "backgroundColor": "#070B14",
     "ios": {
-      "supportsTablet": true
+      "supportsTablet": true,
+      "bundleIdentifier": "com.tajethomas.tally",
+      "infoPlist": { "ITSAppUsesNonExemptEncryption": false }
     },
     "android": {
+      "package": "com.tajethomas.tally",
       "adaptiveIcon": {
-        "backgroundColor": "#E6F4FE",
+        "backgroundColor": "#34D399",
         "foregroundImage": "./assets/android-icon-foreground.png",
         "backgroundImage": "./assets/android-icon-background.png",
         "monochromeImage": "./assets/android-icon-monochrome.png"
@@ -19,7 +24,29 @@
       "predictiveBackGestureEnabled": false
     },
     "web": {
-      "favicon": "./assets/favicon.png"
-    }
+      "favicon": "./assets/favicon.png",
+      "output": "single",
+      "bundler": "metro",
+      "name": "Tally · offline-first habit tracker concept",
+      "themeColor": "#070B14"
+    },
+    "plugins": [
+      "expo-router",
+      "expo-font",
+      ["expo-splash-screen", { "image": "./assets/splash-icon.png", "imageWidth": 160, "backgroundColor": "#070B14" }],
+      ["expo-widgets", {
+        "enableAndroid": true,
+        "widgets": [
+          {
+            "name": "TodayWidget",
+            "displayName": "Tally today",
+            "description": "Today's habits done and your best streak.",
+            "ios": { "supportedFamilies": ["systemSmall", "systemMedium"] },
+            "android": { "minWidth": 110, "minHeight": 110, "targetCellWidth": 2, "targetCellHeight": 2, "resizeMode": "both" }
+          }
+        ]
+      }]
+    ],
+    "experiments": { "typedRoutes": true }
   }
 }
