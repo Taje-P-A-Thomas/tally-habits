@@ -41,7 +41,7 @@ export default function SyncScreen() {
             <Text style={styles.itemTitle}>Airplane mode (demo)</Text>
             <Text style={styles.itemSub}>Cuts the app off from the cloud. Keep logging, then switch it off to watch the changes upload.</Text>
           </View>
-          <Switch value={simulateOffline} onValueChange={setSimulateOffline} trackColor={{ true: colors.warning, false: colors.surface2 }} thumbColor={colors.text} />
+          <Switch value={simulateOffline} onValueChange={setSimulateOffline} trackColor={{ true: colors.warning, false: colors.surface2 }} thumbColor={colors.text} {...({ activeThumbColor: colors.text } as object)} />
         </View>
         <View style={styles.sep} />
         <Pressable onPress={otherDevice} style={styles.item}>
