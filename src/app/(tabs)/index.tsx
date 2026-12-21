@@ -58,7 +58,7 @@ export default function Today() {
         </Pressable>
       </View>
       <View style={{ gap: 10 }}>
-        {due.map((h) => <HabitRow key={h.id} habit={h} />)}
+        {due.map((h, i) => <HabitRow index={i} key={h.id} habit={h} />)}
         {due.length === 0 ? <Text style={styles.empty}>No habits scheduled for today.</Text> : null}
       </View>
 
@@ -66,7 +66,7 @@ export default function Today() {
         <>
           <Text style={[styles.section, { marginTop: 26, marginBottom: 10 }]}>Not today</Text>
           <View style={{ gap: 10, opacity: 0.6 }}>
-            {rest.map((h) => <HabitRow key={h.id} habit={h} />)}
+            {rest.map((h, i) => <HabitRow index={i} key={h.id} habit={h} />)}
           </View>
         </>
       ) : null}

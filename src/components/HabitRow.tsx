@@ -5,8 +5,9 @@ import { today } from '../lib/dates';
 import { streakOf, useTally } from '../lib/store';
 import { colors } from '../lib/theme';
 import type { Habit } from '../lib/types';
+import { FadeIn } from './Motion';
 
-export function HabitRow({ habit }: { habit: Habit }) {
+export function HabitRow({ habit, index = 0 }: { habit: Habit; index?: number }) {
   const { entries, log } = useTally();
   const t = today();
   const value = entries[`${habit.id}:${t}`]?.value || 0;
@@ -20,44 +21,46 @@ export function HabitRow({ habit }: { habit: Habit }) {
   };
 
   return (
-    <Pressable onPress={() => router.push(`/habit/${habit.id}`)} style={({ pressed }) => [styles.row, pressed && { opacity: 0.85 }]}>
-      <View style={[styles.icon, { backgroundColor: habit.color + '22' }]}>
-        <Ionicons name={habit.icon as keyof typeof Ionicons.glyphMap} size={22} color={habit.color} />
-      </View>
-      <View style={{ flex: 1 }}>
-        <Text style={[styles.name, done && { color: colors.textDim }]} numberOfLines={1}>{habit.name}</Text>
-        <View style={styles.meta}>
+    <FadeIn index={index}>
+      <Pressable onPress={() => router.push(`/habit/${habit.id}`)} style={({ pressed }) => [styles.row, pressed && { opacity: 0.85 }]}>
+        <View style={[styles.icon, { backgroundColor: habit.color + '22' }]}>
+          <Ionicons name={habit.icon as keyof typeof Ionicons.glyphMap} size={22} color={habit.color} />
+        </View>
+        <View style={{ flex: 1 }}>
+          <Text style={[styles.name, done && { color: colors.textDim }]} numberOfLines={1}>{habit.name}</Text>
+          <View style={styles.meta}>
+            {habit.type === 'count' ? (
+              <Text style={styles.metaText}>{value} / {habit.target} {habit.unit}</Text>
+            ) : (
+              <Text style={styles.metaText}>{done ? 'Done today' : 'Not yet today'}</Text>
+            )}
+            {streak > 0 ? (
+              <View style={styles.streak}>
+                <Ionicons name="flame" size={12} color={colors.warning} />
+                <Text style={styles.streakText}>{streak}</Text>
+              </View>
+            ) : null}
+          </View>
           {habit.type === 'count' ? (
-            <Text style={styles.metaText}>{value} / {habit.target} {habit.unit}</Text>
-          ) : (
-            <Text style={styles.metaText}>{done ? 'Done today' : 'Not yet today'}</Text>
-          )}
-          {streak > 0 ? (
-            <View style={styles.streak}>
-              <Ionicons name="flame" size={12} color={colors.warning} />
-              <Text style={styles.streakText}>{streak}</Text>
-            </View>
+            <View style={styles.bar}><View style={[styles.barFill, { width: `${pct * 100}%`, backgroundColor: habit.color }]} /></View>
           ) : null}
         </View>
-        {habit.type === 'count' ? (
-          <View style={styles.bar}><View style={[styles.barFill, { width: `${pct * 100}%`, backgroundColor: habit.color }]} /></View>
+        {habit.type === 'count' && value > 0 && !done ? (
+          <Pressable hitSlop={8} onPress={() => log(habit, value - 1)} style={styles.minus} accessibilityLabel={`Remove one from ${habit.name}`}>
+            <Ionicons name="remove" size={18} color={colors.textDim} />
+          </Pressable>
         ) : null}
-      </View>
-      {habit.type === 'count' && value > 0 && !done ? (
-        <Pressable hitSlop={8} onPress={() => log(habit, value - 1)} style={styles.minus} accessibilityLabel={`Remove one from ${habit.name}`}>
-          <Ionicons name="remove" size={18} color={colors.textDim} />
+        <Pressable
+          hitSlop={8}
+          onPress={onTap}
+          onLongPress={() => habit.type === 'count' && log(habit, 0)}
+          accessibilityLabel={habit.type === 'check' ? `Mark ${habit.name}` : `Add one to ${habit.name}`}
+          style={[styles.check, { borderColor: habit.color }, done && { backgroundColor: habit.color }]}
+        >
+          <Ionicons name={done ? 'checkmark' : habit.type === 'count' ? 'add' : 'checkmark'} size={22} color={done ? colors.bg : habit.type === 'count' ? habit.color : colors.textMuted} />
         </Pressable>
-      ) : null}
-      <Pressable
-        hitSlop={8}
-        onPress={onTap}
-        onLongPress={() => habit.type === 'count' && log(habit, 0)}
-        accessibilityLabel={habit.type === 'check' ? `Mark ${habit.name}` : `Add one to ${habit.name}`}
-        style={[styles.check, { borderColor: habit.color }, done && { backgroundColor: habit.color }]}
-      >
-        <Ionicons name={done ? 'checkmark' : habit.type === 'count' ? 'add' : 'checkmark'} size={22} color={done ? colors.bg : habit.type === 'count' ? habit.color : colors.textMuted} />
       </Pressable>
-    </Pressable>
+    </FadeIn>
   );
 }
 

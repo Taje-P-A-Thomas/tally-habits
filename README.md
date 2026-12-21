@@ -8,6 +8,7 @@ Concept project by **Taje Thomas**. Sample habits and history are made up; the "
 | ![Today](docs/screenshots/01-today.png) | ![Offline](docs/screenshots/04-offline.png) | ![Synced](docs/screenshots/05-synced.png) | ![Progress](docs/screenshots/07-progress.png) | ![Habit](docs/screenshots/08-habit.png) | ![New habit](docs/screenshots/09-new.png) |
 
 ## Features
+- **Motion:** screens slide in, lists and cards ease in one after another, and buttons spring under your finger.
 - **Two kinds of habit**: yes/no (read 20 minutes) and count-up with a goal (8 glasses of water), each on chosen weekdays
 - **Streaks**: current and best per habit, flame badges on the Today list, best active streak on the hero ring
 - **Progress**: this week vs last week, perfect days, 7-day bars, a 14-week heatmap of every habit, and a 30-day ranking
