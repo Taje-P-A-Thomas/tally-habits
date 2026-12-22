@@ -65,7 +65,7 @@ export default function Today() {
       {rest.length ? (
         <>
           <Text style={[styles.section, { marginTop: 26, marginBottom: 10 }]}>Not today</Text>
-          <View style={{ gap: 10, opacity: 0.6 }}>
+          <View style={{ gap: 10, opacity: 0.85 }}>
             {rest.map((h, i) => <HabitRow index={i} key={h.id} habit={h} />)}
           </View>
         </>

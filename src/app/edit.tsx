@@ -35,9 +35,9 @@ export default function EditHabit() {
   return (
     <KeyboardAvoidingView style={{ flex: 1, backgroundColor: colors.bg }} behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
       <View style={[styles.top, { paddingTop: Platform.OS === 'ios' ? 16 : insets.top + 12 }]}>
-        <Pressable onPress={() => goBack()}><Text style={styles.cancel}>Cancel</Text></Pressable>
+        <Pressable style={{ minWidth: 32, minHeight: 32, alignItems: 'center', justifyContent: 'center' }}  onPress={() => goBack()}><Text style={styles.cancel}>Cancel</Text></Pressable>
         <Text style={styles.title}>{existing ? 'Edit habit' : 'New habit'}</Text>
-        <Pressable onPress={save} disabled={!valid}><Text style={[styles.save, !valid && { opacity: 0.4 }]}>Save</Text></Pressable>
+        <Pressable style={{ minWidth: 32, minHeight: 32, alignItems: 'center', justifyContent: 'center' }}  onPress={save} disabled={!valid}><Text style={[styles.save, !valid && { opacity: 0.4 }]}>Save</Text></Pressable>
       </View>
       <ScrollView contentContainerStyle={{ padding: 18, paddingBottom: 60 }} keyboardShouldPersistTaps="handled">
         <View style={[styles.preview, { borderColor: color + '55' }]}>
@@ -45,6 +45,7 @@ export default function EditHabit() {
             <Ionicons name={icon as keyof typeof Ionicons.glyphMap} size={28} color={color} />
           </View>
           <TextInput
+            accessibilityLabel="Habit name"
             value={name}
             onChangeText={setName}
             placeholder="Habit name, like Stretch"
@@ -72,13 +73,13 @@ export default function EditHabit() {
               <Text style={styles.smallLabel}>Daily goal</Text>
               <View style={styles.stepper}>
                 <Pressable onPress={() => setTarget(String(Math.max(1, n - 1)))} style={styles.stepBtn}><Ionicons name="remove" size={18} color={colors.text} /></Pressable>
-                <TextInput value={target} onChangeText={(v) => setTarget(v.replace(/[^0-9]/g, ''))} keyboardType="number-pad" style={[styles.stepInput, Platform.OS === 'web' && ({ outlineStyle: 'none' } as object)]} maxLength={2} />
+                <TextInput accessibilityLabel="Daily target" value={target} onChangeText={(v) => setTarget(v.replace(/[^0-9]/g, ''))} keyboardType="number-pad" style={[styles.stepInput, Platform.OS === 'web' && ({ outlineStyle: 'none' } as object)]} maxLength={2} />
                 <Pressable onPress={() => setTarget(String(Math.min(99, n + 1)))} style={styles.stepBtn}><Ionicons name="add" size={18} color={colors.text} /></Pressable>
               </View>
             </View>
             <View style={{ flex: 1 }}>
               <Text style={styles.smallLabel}>Unit</Text>
-              <TextInput value={unit} onChangeText={setUnit} placeholder="glasses" placeholderTextColor={colors.textMuted} style={[styles.unit, Platform.OS === 'web' && ({ outlineStyle: 'none' } as object)]} maxLength={14} />
+              <TextInput accessibilityLabel="Unit, like glasses" value={unit} onChangeText={setUnit} placeholder="glasses" placeholderTextColor={colors.textMuted} style={[styles.unit, Platform.OS === 'web' && ({ outlineStyle: 'none' } as object)]} maxLength={14} />
             </View>
           </View>
         ) : null}

@@ -9,6 +9,7 @@ Concept project by **Taje Thomas**. Sample habits and history are made up; the "
 
 ## Features
 - **Motion:** screens slide in, lists and cards ease in one after another, and buttons spring under your finger.
+- **Accessibility:** every text colour meets WCAG AA contrast, every input, switch and photo has a label a screen reader can read, tap targets are at least 32 points, and no text is smaller than 11 points. Checked with axe-core on every screen of the test flow.
 - **Two kinds of habit**: yes/no (read 20 minutes) and count-up with a goal (8 glasses of water), each on chosen weekdays
 - **Streaks**: current and best per habit, flame badges on the Today list, best active streak on the hero ring
 - **Progress**: this week vs last week, perfect days, 7-day bars, a 14-week heatmap of every habit, and a 30-day ranking

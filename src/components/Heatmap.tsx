@@ -26,7 +26,7 @@ export function Heatmap({ weeks = 12, level, color = colors.accent }: { weeks?: 
   return (
     <View style={{ flexDirection: 'row' }} onLayout={(e) => setWidth(e.nativeEvent.layout.width)}>
       <View style={{ width: labelW }}>
-        {weekdayShort.map((d, i) => <Text key={i} style={{ color: colors.textMuted, fontSize: 10, height: cell + 4, lineHeight: cell + 4 }}>{i % 2 ? d : ''}</Text>)}
+        {weekdayShort.map((d, i) => <Text key={i} style={{ color: colors.textMuted, fontSize: 11, height: cell + 4, lineHeight: cell + 4 }}>{i % 2 ? d : ''}</Text>)}
       </View>
       <View style={{ flexDirection: 'row', flex: 1, justifyContent: 'space-between' }}>{columns}</View>
     </View>

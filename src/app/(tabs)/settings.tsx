@@ -41,7 +41,7 @@ export default function SyncScreen() {
             <Text style={styles.itemTitle}>Airplane mode (demo)</Text>
             <Text style={styles.itemSub}>Cuts the app off from the cloud. Keep logging, then switch it off to watch the changes upload.</Text>
           </View>
-          <Switch value={simulateOffline} onValueChange={setSimulateOffline} trackColor={{ true: colors.warning, false: colors.surface2 }} thumbColor={colors.text} {...({ activeThumbColor: colors.text } as object)} />
+          <Switch accessibilityLabel="Simulate being offline" value={simulateOffline} onValueChange={setSimulateOffline} trackColor={{ true: colors.warning, false: colors.surface2 }} thumbColor={colors.text} {...({ activeThumbColor: colors.text } as object)} />
         </View>
         <View style={styles.sep} />
         <Pressable onPress={otherDevice} style={styles.item}>
@@ -67,7 +67,7 @@ export default function SyncScreen() {
         <View style={styles.widgetMock}>
           <Text style={{ color: colors.accent, fontSize: 11, fontWeight: '800' }}>TALLY</Text>
           <Text style={{ color: colors.text, fontSize: 22, fontWeight: '800' }}>3/5</Text>
-          <Text style={{ color: colors.textDim, fontSize: 10 }}>🔥 9 days</Text>
+          <Text style={{ color: colors.textDim, fontSize: 11 }}>🔥 9 days</Text>
         </View>
         <Text style={[styles.itemSub, { flex: 1 }]}>
           Install the app, then add the Tally widget from your home screen (long-press, Widgets). It shows today's progress and your best streak, and updates as you log. Widgets need the installed app, not Expo Go or the web.

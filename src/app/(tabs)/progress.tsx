@@ -102,7 +102,7 @@ const styles = StyleSheet.create({
   cardValue: { color: colors.text, fontSize: 30, fontWeight: '800' },
   section: { color: colors.text, fontSize: 17, fontWeight: '800', marginTop: 26, marginBottom: 10 },
   panel: { backgroundColor: colors.surface, borderRadius: 18, padding: 14, borderWidth: 1, borderColor: colors.border },
-  barPct: { color: colors.textMuted, fontSize: 10, fontWeight: '700' },
+  barPct: { color: colors.textMuted, fontSize: 11, fontWeight: '700' },
   barTrack: { width: 22, height: 100, borderRadius: 8, backgroundColor: colors.surface2, justifyContent: 'flex-end', overflow: 'hidden' },
   barFill: { width: '100%', borderRadius: 8 },
   barLabel: { color: colors.textMuted, fontSize: 12, fontWeight: '700' },
