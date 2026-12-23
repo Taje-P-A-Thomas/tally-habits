@@ -8,6 +8,7 @@ import { SyncPill } from '../../components/SyncPill';
 import { today, weekdayName } from '../../lib/dates';
 import { streakOf, useTally } from '../../lib/store';
 import { colors } from '../../lib/theme';
+import { Image as RNImage } from 'react-native';
 
 export default function Today() {
   const insets = useSafeAreaInsets();
@@ -26,6 +27,7 @@ export default function Today() {
   return (
     <ScrollView style={{ flex: 1, backgroundColor: colors.bg }} contentContainerStyle={{ paddingTop: insets.top + 12, paddingHorizontal: 18, paddingBottom: 120 }}>
       <View style={styles.header}>
+        <RNImage source={require('../../../assets/logo.png')} style={{ width: 30, height: 30, borderRadius: 9, marginRight: 10 }} accessibilityLabel="Tally logo" />
         <Text style={[styles.date, { flex: 1 }]} numberOfLines={1}>{weekdayName[dow]}, {now.toLocaleDateString(undefined, { month: 'long', day: 'numeric' })}</Text>
         <SyncPill />
       </View>
@@ -83,7 +85,7 @@ const styles = StyleSheet.create({
   header: { flexDirection: 'row', alignItems: 'center', gap: 10 },
   date: { color: colors.textDim, fontSize: 13, fontWeight: '600' },
   title: { color: colors.text, fontSize: 30, fontWeight: '800', marginTop: 6, marginBottom: 18 },
-  hero: { flexDirection: 'row', alignItems: 'center', gap: 20, backgroundColor: colors.surface, borderRadius: 24, padding: 18, borderWidth: 1, borderColor: colors.border },
+  hero: { flexDirection: 'row', alignItems: 'center', gap: 20, backgroundColor: colors.surface, borderRadius: 31, padding: 18, borderWidth: 1, borderColor: colors.border },
   ringBig: { color: colors.text, fontSize: 28, fontWeight: '800' },
   ringSmall: { color: colors.textDim, fontSize: 12, fontWeight: '600' },
   heroLabel: { color: colors.textDim, fontSize: 12, fontWeight: '600', marginBottom: 2 },
@@ -91,9 +93,9 @@ const styles = StyleSheet.create({
   heroHint: { color: colors.textDim, fontSize: 13, lineHeight: 18 },
   sectionRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', marginTop: 26, marginBottom: 10 },
   section: { color: colors.text, fontSize: 18, fontWeight: '800' },
-  add: { flexDirection: 'row', alignItems: 'center', gap: 4, backgroundColor: colors.accent, paddingHorizontal: 12, paddingVertical: 7, borderRadius: 14 },
+  add: { flexDirection: 'row', alignItems: 'center', gap: 4, backgroundColor: colors.accent, paddingHorizontal: 12, paddingVertical: 7, borderRadius: 18 },
   addText: { color: colors.bg, fontWeight: '800', fontSize: 13 },
   empty: { color: colors.textDim, textAlign: 'center', paddingVertical: 20 },
-  offlineNote: { flexDirection: 'row', gap: 8, marginTop: 28, padding: 14, borderRadius: 14, backgroundColor: colors.surface, borderWidth: 1, borderColor: colors.border },
+  offlineNote: { flexDirection: 'row', gap: 8, marginTop: 28, padding: 14, borderRadius: 18, backgroundColor: colors.surface, borderWidth: 1, borderColor: colors.border },
   offlineText: { flex: 1, color: colors.textDim, fontSize: 12, lineHeight: 17 },
 });

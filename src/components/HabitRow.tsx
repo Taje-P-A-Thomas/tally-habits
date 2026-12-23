@@ -65,8 +65,8 @@ export function HabitRow({ habit, index = 0 }: { habit: Habit; index?: number })
 }
 
 const styles = StyleSheet.create({
-  row: { flexDirection: 'row', alignItems: 'center', gap: 12, backgroundColor: colors.surface, borderRadius: 18, padding: 14, borderWidth: 1, borderColor: colors.border },
-  icon: { width: 44, height: 44, borderRadius: 14, alignItems: 'center', justifyContent: 'center' },
+  row: { flexDirection: 'row', alignItems: 'center', gap: 12, backgroundColor: colors.surface, borderRadius: 23, padding: 14, borderWidth: 1, borderColor: colors.border },
+  icon: { width: 44, height: 44, borderRadius: 18, alignItems: 'center', justifyContent: 'center' },
   name: { color: colors.text, fontSize: 16, fontWeight: '700' },
   meta: { flexDirection: 'row', alignItems: 'center', gap: 8, marginTop: 3 },
   metaText: { color: colors.textDim, fontSize: 13 },

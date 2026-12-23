@@ -34,6 +34,6 @@ export function SyncPill() {
 }
 
 const styles = StyleSheet.create({
-  pill: { flexDirection: 'row', alignItems: 'center', gap: 6, paddingHorizontal: 10, paddingVertical: 6, borderRadius: 14, borderWidth: 1, backgroundColor: colors.surface, maxWidth: 230 },
+  pill: { flexDirection: 'row', alignItems: 'center', gap: 6, paddingHorizontal: 10, paddingVertical: 6, borderRadius: 18, borderWidth: 1, backgroundColor: colors.surface, maxWidth: 230 },
   text: { fontSize: 12, fontWeight: '700' },
 });
