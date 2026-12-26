@@ -33,7 +33,10 @@ export const cloud = {
     for (const op of ops) {
       const k = rowKey(op.kind, op.record.id);
       const cur = s.rows[k];
-      if (cur && cur.record.updatedAt > op.record.updatedAt) { conflicts++; continue; } // server wins
+      if (cur && cur.record.updatedAt > op.record.updatedAt) {
+        conflicts++;
+        continue;
+      } // server wins
       s.version += 1;
       s.rows[k] = { record: op.record, kind: op.kind, version: s.version };
       accepted++;
@@ -57,11 +60,24 @@ export const cloud = {
   /** Demo helper: pretend your tablet logged a habit while this phone was away. */
   async simulateOtherDevice(): Promise<string | null> {
     const s = await load();
-    const habits = Object.values(s.rows).filter((r) => r.kind === 'habit' && !(r.record as Habit).deleted).map((r) => r.record as Habit);
+    const habits = Object.values(s.rows)
+      .filter((r) => r.kind === 'habit' && !(r.record as Habit).deleted)
+      .map((r) => r.record as Habit);
     if (!habits.length) return null;
     const t = today();
-    const pick = habits.find((h) => !s.rows[rowKey('entry', `${h.id}:${t}`)] || (s.rows[rowKey('entry', `${h.id}:${t}`)].record as Entry).value < h.target) || habits[0];
-    const entry: Entry = { id: `${pick.id}:${t}`, habitId: pick.id, date: t, value: pick.target, updatedAt: Date.now() };
+    const pick =
+      habits.find(
+        (h) =>
+          !s.rows[rowKey('entry', `${h.id}:${t}`)] ||
+          (s.rows[rowKey('entry', `${h.id}:${t}`)].record as Entry).value < h.target,
+      ) || habits[0];
+    const entry: Entry = {
+      id: `${pick.id}:${t}`,
+      habitId: pick.id,
+      date: t,
+      value: pick.target,
+      updatedAt: Date.now(),
+    };
     s.version += 1;
     s.rows[rowKey('entry', entry.id)] = { record: entry, kind: 'entry', version: s.version };
     await save(s);

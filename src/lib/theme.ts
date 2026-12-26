@@ -12,4 +12,21 @@ export const colors = {
   danger: '#F87171',
 };
 export const habitColors = ['#38BDF8', '#34D399', '#A78BFA', '#FB923C', '#F472B6', '#FBBF24', '#F87171', '#22D3EE'];
-export const habitIcons = ['water', 'walk', 'book', 'barbell', 'leaf', 'bed', 'bicycle', 'nutrition', 'heart', 'code-slash', 'musical-notes', 'pencil', 'sunny', 'cafe', 'medkit', 'star'];
+export const habitIcons = [
+  'water',
+  'walk',
+  'book',
+  'barbell',
+  'leaf',
+  'bed',
+  'bicycle',
+  'nutrition',
+  'heart',
+  'code-slash',
+  'musical-notes',
+  'pencil',
+  'sunny',
+  'cafe',
+  'medkit',
+  'star',
+];

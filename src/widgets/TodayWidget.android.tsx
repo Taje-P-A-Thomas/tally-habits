@@ -9,12 +9,19 @@ const TodayWidget = (props: TodayProps) => {
   return (
     <Column modifiers={[fillMaxSize(), background('#0B1220'), cornerRadius(20), paddingAll(14)]}>
       <Row modifiers={[fillMaxWidth()]}>
-        <Text color="#34D399" style={{ fontSize: 13, fontWeight: 'bold' }}>TALLY</Text>
+        <Text color="#34D399" style={{ fontSize: 13, fontWeight: 'bold' }}>
+          TALLY
+        </Text>
         <Spacer modifiers={[fillMaxWidth(0.5)]} />
         <Text color="#FBBF24" style={{ fontSize: 13 }}>{`🔥 ${props.streak} day streak`}</Text>
       </Row>
       <Text color="#FFFFFF" style={{ fontSize: 32, fontWeight: 'bold' }}>{`${props.done}/${props.total} today`}</Text>
-      <LinearProgressIndicator progress={props.total ? props.done / props.total : 0} color="#34D399" trackColor="#1E293B" modifiers={[fillMaxWidth()]} />
+      <LinearProgressIndicator
+        progress={props.total ? props.done / props.total : 0}
+        color="#34D399"
+        trackColor="#1E293B"
+        modifiers={[fillMaxWidth()]}
+      />
       <Text color="#CBD5E1" style={{ fontSize: 13 }}>{`Next: ${props.next}`}</Text>
     </Column>
   );

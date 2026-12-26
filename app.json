@@ -53,10 +53,7 @@
               "displayName": "Tally today",
               "description": "Today's habits done and your best streak.",
               "ios": {
-                "supportedFamilies": [
-                  "systemSmall",
-                  "systemMedium"
-                ]
+                "supportedFamilies": ["systemSmall", "systemMedium"]
               },
               "android": {
                 "minWidth": 110,

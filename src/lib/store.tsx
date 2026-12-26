@@ -17,7 +17,13 @@ import { pushWidget } from './widget';
 const LOCAL = 'tally:local:v1';
 const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
 
-type Local = { habits: Record<string, Habit>; entries: Record<string, Entry>; outbox: Op[]; cursor: number; lastSyncedAt?: number };
+type Local = {
+  habits: Record<string, Habit>;
+  entries: Record<string, Entry>;
+  outbox: Op[];
+  cursor: number;
+  lastSyncedAt?: number;
+};
 
 type Store = {
   ready: boolean;
@@ -51,7 +57,10 @@ export function TallyProvider({ children }: { children: ReactNode }) {
   ref.current = local;
   const syncingRef = useRef(false);
 
-  const say = useCallback((t: string) => { setToast(t); setTimeout(() => setToast(''), 2600); }, []);
+  const say = useCallback((t: string) => {
+    setToast(t);
+    setTimeout(() => setToast(''), 2600);
+  }, []);
 
   // ---- load (first run: seed local + server so both devices start equal) ----
   useEffect(() => {
@@ -63,7 +72,10 @@ export function TallyProvider({ children }: { children: ReactNode }) {
         const habits = Object.fromEntries(s.habits.map((h) => [h.id, h]));
         const entries = Object.fromEntries(s.entries.map((e) => [e.id, e]));
         await cloud.reset();
-        await cloud.push([...s.habits.map((h) => ({ opId: uid(), kind: 'habit' as const, record: h })), ...s.entries.map((e) => ({ opId: uid(), kind: 'entry' as const, record: e }))]);
+        await cloud.push([
+          ...s.habits.map((h) => ({ opId: uid(), kind: 'habit' as const, record: h })),
+          ...s.entries.map((e) => ({ opId: uid(), kind: 'entry' as const, record: e })),
+        ]);
         const { version } = await cloud.pull(Number.MAX_SAFE_INTEGER);
         setLocal({ habits, entries, outbox: [], cursor: version, lastSyncedAt: Date.now() });
       }
@@ -90,10 +102,24 @@ export function TallyProvider({ children }: { children: ReactNode }) {
       setLocal((cur) => {
         const habits = { ...cur.habits };
         const entries = { ...cur.entries };
-        for (const h of pulled.habits) if (!habits[h.id] || habits[h.id].updatedAt < h.updatedAt) { habits[h.id] = h; incoming++; }
-        for (const e of pulled.entries) if (!entries[e.id] || entries[e.id].updatedAt < e.updatedAt) { entries[e.id] = e; incoming++; }
+        for (const h of pulled.habits)
+          if (!habits[h.id] || habits[h.id].updatedAt < h.updatedAt) {
+            habits[h.id] = h;
+            incoming++;
+          }
+        for (const e of pulled.entries)
+          if (!entries[e.id] || entries[e.id].updatedAt < e.updatedAt) {
+            entries[e.id] = e;
+            incoming++;
+          }
         const sent = new Set(outbox.map((o) => o.opId));
-        return { habits, entries, outbox: cur.outbox.filter((o) => !sent.has(o.opId)), cursor: pulled.version, lastSyncedAt: Date.now() };
+        return {
+          habits,
+          entries,
+          outbox: cur.outbox.filter((o) => !sent.has(o.opId)),
+          cursor: pulled.version,
+          lastSyncedAt: Date.now(),
+        };
       });
       if (incoming) say(`Synced ${incoming} change${incoming > 1 ? 's' : ''} from your other device`);
       else if (conflicts) say(`${conflicts} newer edit${conflicts > 1 ? 's' : ''} kept from your other device`);
@@ -106,7 +132,9 @@ export function TallyProvider({ children }: { children: ReactNode }) {
   }, [online, say]);
 
   // sync when we come online, when there is something to send, and every 30 s
-  useEffect(() => { if (ready && online) syncNow(); }, [ready, online]);
+  useEffect(() => {
+    if (ready && online) syncNow();
+  }, [ready, online]);
   useEffect(() => {
     if (!ready || !online || !local.outbox.length) return;
     const t = setTimeout(syncNow, 800); // batch quick taps into one push
@@ -114,13 +142,26 @@ export function TallyProvider({ children }: { children: ReactNode }) {
   }, [ready, online, local.outbox.length, syncNow]);
   useEffect(() => {
     if (!ready) return;
-    const t = setInterval(() => { if (online) syncNow(); }, 30000);
-    const sub = AppState.addEventListener('change', (s) => { if (s === 'active' && online) syncNow(); });
-    return () => { clearInterval(t); sub.remove(); };
+    const t = setInterval(() => {
+      if (online) syncNow();
+    }, 30000);
+    const sub = AppState.addEventListener('change', (s) => {
+      if (s === 'active' && online) syncNow();
+    });
+    return () => {
+      clearInterval(t);
+      sub.remove();
+    };
   }, [ready, online, syncNow]);
 
   // ---- derived ----
-  const habits = useMemo(() => Object.values(local.habits).filter((h) => !h.deleted).sort((a, b) => a.createdAt - b.createdAt), [local.habits]);
+  const habits = useMemo(
+    () =>
+      Object.values(local.habits)
+        .filter((h) => !h.deleted)
+        .sort((a, b) => a.createdAt - b.createdAt),
+    [local.habits],
+  );
 
   // keep the home-screen widget current
   useEffect(() => {
@@ -130,7 +171,12 @@ export function TallyProvider({ children }: { children: ReactNode }) {
     const due = habits.filter((h) => h.days.includes(dow));
     const done = due.filter((h) => (local.entries[`${h.id}:${t}`]?.value || 0) >= h.target).length;
     const best = Math.max(0, ...habits.map((h) => streakOf(h, local.entries)));
-    pushWidget({ done, total: due.length, streak: best, next: due.find((h) => (local.entries[`${h.id}:${t}`]?.value || 0) < h.target)?.name || 'All done for today' });
+    pushWidget({
+      done,
+      total: due.length,
+      streak: best,
+      next: due.find((h) => (local.entries[`${h.id}:${t}`]?.value || 0) < h.target)?.name || 'All done for today',
+    });
   }, [ready, habits, local.entries]);
 
   // ---- actions (local first, then outbox) ----
@@ -138,9 +184,14 @@ export function TallyProvider({ children }: { children: ReactNode }) {
     const v = Math.max(0, Math.min(habit.type === 'count' ? habit.target * 3 : 1, value));
     const entry: Entry = { id: `${habit.id}:${date}`, habitId: habit.id, date, value: v, updatedAt: Date.now() };
     const prev = ref.current.entries[entry.id]?.value || 0;
-    if (prev < habit.target && v >= habit.target) Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success).catch(() => {});
+    if (prev < habit.target && v >= habit.target)
+      Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success).catch(() => {});
     else Haptics.selectionAsync().catch(() => {});
-    setLocal((cur) => ({ ...cur, entries: { ...cur.entries, [entry.id]: entry }, outbox: [...cur.outbox.filter((o) => o.record.id !== entry.id), { opId: uid(), kind: 'entry', record: entry }] }));
+    setLocal((cur) => ({
+      ...cur,
+      entries: { ...cur.entries, [entry.id]: entry },
+      outbox: [...cur.outbox.filter((o) => o.record.id !== entry.id), { opId: uid(), kind: 'entry', record: entry }],
+    }));
   }, []);
 
   const saveHabit = useCallback((h: Partial<Habit> & { name: string }) => {
@@ -148,12 +199,26 @@ export function TallyProvider({ children }: { children: ReactNode }) {
     const existing = h.id ? ref.current.habits[h.id] : undefined;
     const habit: Habit = {
       id: existing?.id || 'h-' + uid(),
-      icon: 'star', color: '#38BDF8', type: 'check', target: 1, unit: '', days: [0, 1, 2, 3, 4, 5, 6], createdAt: now,
-      ...existing, ...h,
+      icon: 'star',
+      color: '#38BDF8',
+      type: 'check',
+      target: 1,
+      unit: '',
+      days: [0, 1, 2, 3, 4, 5, 6],
+      createdAt: now,
+      ...existing,
+      ...h,
       updatedAt: now,
     } as Habit;
-    if (habit.type === 'check') { habit.target = 1; habit.unit = ''; }
-    setLocal((cur) => ({ ...cur, habits: { ...cur.habits, [habit.id]: habit }, outbox: [...cur.outbox, { opId: uid(), kind: 'habit', record: habit }] }));
+    if (habit.type === 'check') {
+      habit.target = 1;
+      habit.unit = '';
+    }
+    setLocal((cur) => ({
+      ...cur,
+      habits: { ...cur.habits, [habit.id]: habit },
+      outbox: [...cur.outbox, { opId: uid(), kind: 'habit', record: habit }],
+    }));
     return habit.id;
   }, []);
 
@@ -161,12 +226,20 @@ export function TallyProvider({ children }: { children: ReactNode }) {
     const h = ref.current.habits[id];
     if (!h) return;
     const tomb = { ...h, deleted: true, updatedAt: Date.now() };
-    setLocal((cur) => ({ ...cur, habits: { ...cur.habits, [id]: tomb }, outbox: [...cur.outbox, { opId: uid(), kind: 'habit', record: tomb }] }));
+    setLocal((cur) => ({
+      ...cur,
+      habits: { ...cur.habits, [id]: tomb },
+      outbox: [...cur.outbox, { opId: uid(), kind: 'habit', record: tomb }],
+    }));
   }, []);
 
   const otherDevice = useCallback(async () => {
     const name = await cloud.simulateOtherDevice();
-    say(name ? `Your tablet logged "${name}". ${online ? 'Syncing…' : 'It will arrive when you are back online.'}` : 'Nothing to change');
+    say(
+      name
+        ? `Your tablet logged "${name}". ${online ? 'Syncing…' : 'It will arrive when you are back online.'}`
+        : 'Nothing to change',
+    );
     if (online) setTimeout(syncNow, 300);
   }, [online, syncNow, say]);
 
@@ -175,9 +248,18 @@ export function TallyProvider({ children }: { children: ReactNode }) {
     await cloud.reset();
     setReady(false);
     const s = seed();
-    await cloud.push([...s.habits.map((h) => ({ opId: uid(), kind: 'habit' as const, record: h })), ...s.entries.map((e) => ({ opId: uid(), kind: 'entry' as const, record: e }))]);
+    await cloud.push([
+      ...s.habits.map((h) => ({ opId: uid(), kind: 'habit' as const, record: h })),
+      ...s.entries.map((e) => ({ opId: uid(), kind: 'entry' as const, record: e })),
+    ]);
     const { version } = await cloud.pull(Number.MAX_SAFE_INTEGER);
-    setLocal({ habits: Object.fromEntries(s.habits.map((h) => [h.id, h])), entries: Object.fromEntries(s.entries.map((e) => [e.id, e])), outbox: [], cursor: version, lastSyncedAt: Date.now() });
+    setLocal({
+      habits: Object.fromEntries(s.habits.map((h) => [h.id, h])),
+      entries: Object.fromEntries(s.entries.map((e) => [e.id, e])),
+      outbox: [],
+      cursor: version,
+      lastSyncedAt: Date.now(),
+    });
     setReady(true);
   }, []);
 
@@ -188,7 +270,22 @@ export function TallyProvider({ children }: { children: ReactNode }) {
     message: error || undefined,
   };
 
-  const value: Store = { ready, habits, entries: local.entries, sync, online, simulateOffline, setSimulateOffline, toast, log, saveHabit, deleteHabit, syncNow, otherDevice, reset };
+  const value: Store = {
+    ready,
+    habits,
+    entries: local.entries,
+    sync,
+    online,
+    simulateOffline,
+    setSimulateOffline,
+    toast,
+    log,
+    saveHabit,
+    deleteHabit,
+    syncNow,
+    otherDevice,
+    reset,
+  };
   return <Ctx.Provider value={value}>{children}</Ctx.Provider>;
 }
 
@@ -222,8 +319,10 @@ export function bestStreak(h: Habit, entries: Record<string, Entry>) {
   const end = new Date();
   while (d <= end) {
     if (h.days.includes(d.getDay())) {
-      if ((entries[`${h.id}:${dayKey(d)}`]?.value || 0) >= h.target) { run++; best = Math.max(best, run); }
-      else if (dayKey(d) !== today()) run = 0;
+      if ((entries[`${h.id}:${dayKey(d)}`]?.value || 0) >= h.target) {
+        run++;
+        best = Math.max(best, run);
+      } else if (dayKey(d) !== today()) run = 0;
     }
     d = addDays(d, 1);
   }

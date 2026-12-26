@@ -15,9 +15,13 @@ const TodayWidget = (props: TodayProps, env: WidgetEnvironment) => {
         <Text modifiers={[font({ size: 13 }), foregroundStyle('#FBBF24')]}>{`🔥 ${props.streak}`}</Text>
       </HStack>
       <Spacer />
-      <Text modifiers={[font({ weight: 'heavy', size: 34 }), foregroundStyle('#FFFFFF')]}>{`${props.done}/${props.total}`}</Text>
+      <Text
+        modifiers={[font({ weight: 'heavy', size: 34 }), foregroundStyle('#FFFFFF')]}
+      >{`${props.done}/${props.total}`}</Text>
       <Text modifiers={[font({ size: 12 }), foregroundStyle('#94A3B8')]}>{`${pct}% of today done`}</Text>
-      {env.widgetFamily !== 'systemSmall' ? <Text modifiers={[font({ size: 13 }), foregroundStyle('#E2E8F0')]}>{`Next: ${props.next}`}</Text> : null}
+      {env.widgetFamily !== 'systemSmall' ? (
+        <Text modifiers={[font({ size: 13 }), foregroundStyle('#E2E8F0')]}>{`Next: ${props.next}`}</Text>
+      ) : null}
     </VStack>
   );
 };

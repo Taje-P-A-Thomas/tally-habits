@@ -6,7 +6,17 @@ import { Platform, View } from 'react-native';
  * This keeps the app in a centred, phone-width column; on phones (and in the
  * installed app) it does nothing.
  */
-export function WebFrame({ children, bg, edge, maxWidth = 600 }: { children: ReactNode; bg: string; edge?: string; maxWidth?: number }) {
+export function WebFrame({
+  children,
+  bg,
+  edge,
+  maxWidth = 600,
+}: {
+  children: ReactNode;
+  bg: string;
+  edge?: string;
+  maxWidth?: number;
+}) {
   if (Platform.OS !== 'web') return <>{children}</>;
   return (
     <View style={{ flex: 1, backgroundColor: edge ?? bg, alignItems: 'center' }}>
