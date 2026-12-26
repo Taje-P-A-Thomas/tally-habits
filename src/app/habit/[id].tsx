@@ -18,7 +18,7 @@ export default function HabitDetail() {
     return (
       <View style={{ flex: 1, backgroundColor: colors.bg, alignItems: 'center', justifyContent: 'center', gap: 12 }}>
         <Text style={{ color: colors.textDim }}>This habit was removed.</Text>
-        <Pressable onPress={() => goBack()}><Text style={{ color: colors.accent, fontWeight: '700' }}>Go back</Text></Pressable>
+        <Pressable onPress={() => goBack()} accessibilityRole="button" style={{ minHeight: 44, justifyContent: 'center', paddingHorizontal: 12 }}><Text style={{ color: colors.accent, fontWeight: '700' }}>Go back</Text></Pressable>
       </View>
     );
   }
@@ -121,7 +121,7 @@ function Stat({ icon, color, label, value }: { icon: keyof typeof Ionicons.glyph
 
 const styles = StyleSheet.create({
   top: { flexDirection: 'row', justifyContent: 'space-between' },
-  iconBtn: { width: 40, height: 40, borderRadius: 20, backgroundColor: colors.surface, alignItems: 'center', justifyContent: 'center', borderWidth: 1, borderColor: colors.border },
+  iconBtn: { width: 44, height: 44, borderRadius: 22, backgroundColor: colors.surface, alignItems: 'center', justifyContent: 'center', borderWidth: 1, borderColor: colors.border },
   bigIcon: { width: 76, height: 76, borderRadius: 31, alignItems: 'center', justifyContent: 'center' },
   name: { color: colors.text, fontSize: 26, fontWeight: '800', marginTop: 12 },
   sub: { color: colors.textDim, fontSize: 13, marginTop: 4, textAlign: 'center' },

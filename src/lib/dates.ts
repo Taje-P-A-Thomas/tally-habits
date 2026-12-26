@@ -14,3 +14,12 @@ export function ago(ts?: number) {
   if (m < 60) return `${m} min ago`;
   return `${Math.round(m / 60)} h ago`;
 }
+
+/** Time bands: night runs 10 PM to 5 AM, so 3:45 AM never says "Good morning". */
+export function greetingFor(hour: number) {
+  if (hour >= 5 && hour < 12) return 'Good morning';
+  if (hour >= 12 && hour < 17) return 'Good afternoon';
+  if (hour >= 17 && hour < 22) return 'Good evening';
+  return 'Good night';
+}
+

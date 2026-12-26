@@ -74,6 +74,6 @@ const styles = StyleSheet.create({
   streakText: { color: colors.warning, fontSize: 12, fontWeight: '800' },
   bar: { height: 4, borderRadius: 2, backgroundColor: colors.surface2, marginTop: 8, overflow: 'hidden' },
   barFill: { height: 4, borderRadius: 2 },
-  minus: { width: 32, height: 32, borderRadius: 16, alignItems: 'center', justifyContent: 'center', backgroundColor: colors.surface2 },
+  minus: { width: 44, height: 44, borderRadius: 22, alignItems: 'center', justifyContent: 'center', backgroundColor: colors.surface2 },
   check: { width: 44, height: 44, borderRadius: 22, borderWidth: 2, alignItems: 'center', justifyContent: 'center' },
 });

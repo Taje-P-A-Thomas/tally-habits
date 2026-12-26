@@ -5,6 +5,7 @@ import { useEffect } from 'react';
 import { ActivityIndicator, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 import { TallyProvider, useTally } from '../lib/store';
+import { WebFrame } from '../components/WebFrame';
 import { colors } from '../lib/theme';
 
 SplashScreen.preventAutoHideAsync().catch(() => {});
@@ -39,9 +40,11 @@ export default function RootLayout() {
   return (
     <SafeAreaProvider>
       <StatusBar style="light" />
-      <TallyProvider>
-        <Gate />
-      </TallyProvider>
+      <WebFrame bg={colors.bg} edge="#03060C">
+        <TallyProvider>
+          <Gate />
+        </TallyProvider>
+      </WebFrame>
     </SafeAreaProvider>
   );
 }

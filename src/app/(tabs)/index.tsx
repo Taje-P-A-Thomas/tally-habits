@@ -5,7 +5,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { HabitRow } from '../../components/HabitRow';
 import { Ring } from '../../components/Ring';
 import { SyncPill } from '../../components/SyncPill';
-import { today, weekdayName } from '../../lib/dates';
+import { greetingFor, today, weekdayName } from '../../lib/dates';
 import { streakOf, useTally } from '../../lib/store';
 import { colors } from '../../lib/theme';
 import { Image as RNImage } from 'react-native';
@@ -21,7 +21,7 @@ export default function Today() {
   const done = due.filter((h) => (entries[`${h.id}:${t}`]?.value || 0) >= h.target).length;
   const best = Math.max(0, ...habits.map((h) => streakOf(h, entries)));
   const hour = now.getHours();
-  const greet = hour < 12 ? 'Good morning' : hour < 17 ? 'Good afternoon' : 'Good evening';
+  const greet = greetingFor(hour);
   const pct = due.length ? done / due.length : 0;
 
   return (
@@ -93,7 +93,7 @@ const styles = StyleSheet.create({
   heroHint: { color: colors.textDim, fontSize: 13, lineHeight: 18 },
   sectionRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', marginTop: 26, marginBottom: 10 },
   section: { color: colors.text, fontSize: 18, fontWeight: '800' },
-  add: { flexDirection: 'row', alignItems: 'center', gap: 4, backgroundColor: colors.accent, paddingHorizontal: 12, paddingVertical: 7, borderRadius: 18 },
+  add: { flexDirection: 'row', alignItems: 'center', gap: 4, backgroundColor: colors.accent, paddingHorizontal: 14, minHeight: 44, borderRadius: 18 },
   addText: { color: colors.bg, fontWeight: '800', fontSize: 13 },
   empty: { color: colors.textDim, textAlign: 'center', paddingVertical: 20 },
   offlineNote: { flexDirection: 'row', gap: 8, marginTop: 28, padding: 14, borderRadius: 18, backgroundColor: colors.surface, borderWidth: 1, borderColor: colors.border },
